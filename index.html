@@ -40,9 +40,12 @@
         }
 
         .logo {
+            display: block;
+            margin-right: auto;
+            flex-shrink: 0;
             font-family: "Great Vibes", "Brush Script MT", cursive;
             font-size: 40px;
-            font-weight: 400;
+            font-weight: 500;
             line-height: 1;
             letter-spacing: 0;
             color: #38221e;
@@ -52,6 +55,8 @@
         .menu {
             display: flex;
             gap: 30px;
+            margin-left: auto;
+            align-items: center;
         }
 
         .menu a {
@@ -610,9 +615,11 @@
         }
 
         .footer-brand h2 {
-            font-family: "Brush Script MT", cursive;
+            font-family: "Great Vibes", "Brush Script MT", cursive;
             color: #d4af37;
             font-size: 34px;
+            font-weight: 400;
+            line-height: 1.2;
             margin-top: 0;
         }
 
@@ -1547,11 +1554,11 @@ color: #3e2723 !important;
             color: #38221e;
             font-family: "Great Vibes", "Brush Script MT", cursive;
             font-size: clamp(76px, 8.2vw, 126px);
-            font-weight: 400;
+            font-weight: 600;
             line-height: 1.12;
             letter-spacing: 0;
             white-space: nowrap;
-            text-shadow: 0 2px 0 rgba(255, 242, 199, .35);
+            text-shadow: 0 2px 0 rgba(255, 242, 199, .35), 0.35px 0 currentColor, -0.35px 0 currentColor;
         }
 
         .intro-tagline {
