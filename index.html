@@ -1743,7 +1743,7 @@ color: #3e2723 !important;
             <div class="intro-visual" aria-label="Featured Hey Rosella jewellery">
                 <span class="intro-sparkle intro-sparkle-one" aria-hidden="true">✧</span>
                 <div class="intro-image">
-                    <img id="intro-banner-image" src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1200&q=85" alt="Featured Hey Rosella jewellery">
+                    <img id="intro-banner-image" alt="Featured Hey Rosella jewellery" style="display:none;">
                     <p class="intro-image-placeholder" id="intro-banner-placeholder" hidden>Your jewellery banner will appear here.</p>
                 </div>
                 <span class="intro-sparkle intro-sparkle-two" aria-hidden="true">✦</span>
@@ -2313,21 +2313,35 @@ We currently accept Cash on Delivery and bKash Send Money. For bKash, send the e
             window.setTimeout(() => intro.remove(), 850);
         }
 
-        // Reuse the current homepage banner in the opening intro.
-        // This keeps the intro image in sync with the photo uploaded from the admin panel.
+        // Show only the banner uploaded in the admin panel; never flash a stock image.
         document.addEventListener("DOMContentLoaded", function () {
             const homepageBanner = document.getElementById("hero-banner-image");
             const introBanner = document.getElementById("intro-banner-image");
             if (!homepageBanner || !introBanner) return;
 
             const syncIntroBanner = function () {
-                if (homepageBanner.src && homepageBanner.naturalWidth > 0) {
+                if (!homepageBanner.src || !homepageBanner.naturalWidth) return;
+
+                introBanner.onload = function () {
+                    introBanner.style.display = "block";
+                };
+                introBanner.onerror = function () {
+                    introBanner.style.display = "none";
+                    console.error("Opening intro banner could not be displayed.");
+                };
+
+                // Avoid reloading if both elements already use the same uploaded image.
+                if (introBanner.src !== homepageBanner.src) {
                     introBanner.src = homepageBanner.src;
+                } else if (introBanner.complete && introBanner.naturalWidth > 0) {
+                    introBanner.style.display = "block";
                 }
             };
 
             homepageBanner.addEventListener("load", syncIntroBanner);
-            if (homepageBanner.complete) syncIntroBanner();
+            if (homepageBanner.complete && homepageBanner.naturalWidth > 0) {
+                syncIntroBanner();
+            }
         });
     </script>
 
