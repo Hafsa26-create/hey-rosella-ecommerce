@@ -40,7 +40,9 @@
         }
 
         .logo {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 12px;
             margin-right: auto;
             flex-shrink: 0;
             font-family: "Great Vibes", "Brush Script MT", cursive;
@@ -50,6 +52,17 @@
             letter-spacing: 0;
             color: #38221e;
             white-space: nowrap;
+        }
+
+        .logo-bow {
+            width: 42px;
+            height: 42px;
+            flex: 0 0 auto;
+            fill: none;
+            stroke: #b98243;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
         .menu {
@@ -1771,7 +1784,12 @@ color: #3e2723 !important;
  
 
 
-<div class="logo" aria-label="Hey Rosella">Hey Rosella</div>
+<div class="logo" aria-label="Hey Rosella">
+    <svg class="logo-bow" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M22 22C15 12 5 10 4 17c-1 7 8 11 18 9M26 22c7-10 17-12 18-5 1 7-8 11-18 9M21 23l-5 17 8-5 2-11M27 23l5 17-8-5-2-11M21 22c0-3 6-3 6 0v5c0 3-6 3-6 0z"/>
+    </svg>
+    <span>Hey Rosella</span>
+</div>
 
 <div class="mobile-nav-actions">
 
