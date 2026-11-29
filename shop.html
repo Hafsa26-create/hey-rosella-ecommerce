@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Browse the Hey Rosella jewellery collection. Search, filter, and sort available products.">
     <title>Shop Jewellery | Hey Rosella</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
     <style>
         :root {
             --ink: #38221e;
@@ -378,6 +382,132 @@
             .cart-popup, .checkout-popup { padding: 12px; }
             .cart-box, .checkout-box { max-height: calc(100vh - 24px); margin: 12px auto; padding: 18px; }
         }
+
+        /* =========================
+           HEY ROSELLA SHOP TYPOGRAPHY
+        ========================= */
+        body,
+        .main-nav a,
+        .header-actions a,
+        .cart-link,
+        .shop-hero p,
+        .shop-heading-row p,
+        .control-field label,
+        .control-field input,
+        .control-field select,
+        .shop-card p,
+        .shop-card button,
+        .site-footer,
+        .cart-box,
+        .checkout-box,
+        #checkout-form label,
+        #checkout-form input,
+        #checkout-form textarea,
+        .payment-options,
+        .checkout-button,
+        .place-order-button {
+            font-family: "Cormorant Garamond", Georgia, serif;
+        }
+
+        .brand {
+            font-family: "Great Vibes", "Brush Script MT", cursive;
+            font-size: 36px;
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        .main-nav a,
+        .header-actions a,
+        .cart-link {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .shop-hero h1,
+        .shop-heading-row h2,
+        .cart-header h2,
+        .checkout-header h2 {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-style: italic;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+        }
+
+        .shop-hero h1 {
+            font-size: clamp(42px, 5.5vw, 60px);
+            line-height: 1.02;
+        }
+
+        .eyebrow {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+        }
+
+        .shop-hero p:last-child,
+        .shop-heading-row p {
+            font-size: 20px;
+            line-height: 1.4;
+        }
+
+        .shop-heading-row h2 {
+            font-size: clamp(32px, 3.5vw, 42px);
+            line-height: 1.05;
+        }
+
+        .control-field label {
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .control-field input,
+        .control-field select {
+            font-size: 17px;
+        }
+
+        .shop-card h3 {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 25px;
+            font-weight: 600;
+            line-height: 1.12;
+        }
+
+        .shop-card p {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .shop-card button,
+        .checkout-button,
+        .place-order-button {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .cart-header h2,
+        .checkout-header h2 {
+            font-size: 32px;
+        }
+
+        .cart-box,
+        .checkout-box {
+            font-size: 18px;
+        }
+
+        .site-footer {
+            font-size: 18px;
+        }
+
+        @media (max-width: 480px) {
+            .brand { font-size: 32px; }
+            .main-nav a,
+            .header-actions a,
+            .cart-link { font-size: 18px; }
+            .shop-hero h1 { font-size: 42px; }
+            .shop-heading-row h2 { font-size: 32px; }
+        }
+
     </style>
     <script src="custom-dialog.js"></script>
 </head>
