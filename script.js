@@ -18,6 +18,7 @@ const supabaseClient = supabase.createClient(
 // =====================================================
 
 let cart = [];
+let pendingVerificationEmail = "";
 
 
 // =====================================================
@@ -664,7 +665,7 @@ function createAuthPopup() {
                         type="button"
                         onclick="verifyLater()"
                     >
-                        Verify Later
+                        Continue Shopping
                     </button>
 
                     <button
@@ -904,6 +905,8 @@ function showSignupForm() {
 
 function showVerificationSection(email) {
 
+    pendingVerificationEmail = (email || "").trim();
+
     const loginForm =
         document.getElementById("auth-login-form");
 
@@ -946,17 +949,10 @@ function showVerificationSection(email) {
 
     if (verificationMessage) {
 
-        verificationMessage.innerHTML = `
-            We sent a verification email to:
-
-            <br><br>
-
-            <strong>${email}</strong>
-
-            <br><br>
-
-            Please check your inbox and spam folder.
-        `;
+        verificationMessage.textContent =
+            "We sent a verification email to " +
+            (pendingVerificationEmail || "your email address") +
+            ". Please check your inbox and spam folder. You must verify this email before placing an order.";
     }
 }
 
@@ -996,19 +992,54 @@ function closeAuthPopup() {
 
 
 // =====================================================
-// VERIFY LATER
+// CONTINUE SHOPPING WITHOUT VERIFYING
 // =====================================================
 
 function verifyLater() {
 
-    alert(
-        "You can verify your email later.\n\n" +
-        "You can continue shopping and place your order."
-    );
-
     closeAuthPopup();
 
-    openCheckoutAfterLogin();
+    alert(
+        "You can continue browsing and add products to your cart.\n\n" +
+        "To place an order, please verify your email first."
+    );
+}
+
+
+// =====================================================
+// REQUIRE A VERIFIED CUSTOMER EMAIL
+// =====================================================
+
+async function requireVerifiedEmail() {
+
+    const { data, error } = await supabaseClient.auth.getUser();
+
+    if (error) {
+        console.error("Email verification check failed:", error);
+        alert("We could not confirm your email verification status. Please try again.");
+        return false;
+    }
+
+    const user = data.user;
+
+    if (!user) {
+        closeCheckout();
+        openAuthPopup();
+        return false;
+    }
+
+    if (!user.email_confirmed_at) {
+        closeCheckout();
+        createAuthPopup();
+        showVerificationSection(user.email || pendingVerificationEmail);
+
+        const popup = document.getElementById("auth-popup");
+        if (popup) popup.style.display = "flex";
+
+        return false;
+    }
+
+    return true;
 }
 
 
@@ -1071,7 +1102,9 @@ async function resendVerificationEmail() {
 
     let email = "";
 
-    if (
+    if (pendingVerificationEmail) {
+        email = pendingVerificationEmail;
+    } else if (
         loginEmailElement &&
         loginEmailElement.value.trim() !== ""
     ) {
@@ -1336,6 +1369,14 @@ async function loginCustomer() {
             result.error
         );
 
+        if (/email not confirmed/i.test(result.error.message || "")) {
+            createAuthPopup();
+            showVerificationSection(email);
+            const popup = document.getElementById("auth-popup");
+            if (popup) popup.style.display = "flex";
+            return;
+        }
+
         alert(
             "Login failed:\n\n" +
             result.error.message
@@ -1364,6 +1405,9 @@ async function loginCustomer() {
 // =====================================================
 
 async function openCheckoutAfterLogin() {
+
+    const emailVerified = await requireVerifiedEmail();
+    if (!emailVerified) return;
 
     if (cart.length === 0) {
 
@@ -1540,6 +1584,10 @@ function setupCheckoutForm() {
                     openAuthPopup();
                     return;
                 }
+
+                // EMAIL VERIFICATION
+                const emailVerified = await requireVerifiedEmail();
+                if (!emailVerified) return;
 
                 // CART
                 if (!cart || cart.length === 0) {
