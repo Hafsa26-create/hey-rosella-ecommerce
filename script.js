@@ -166,10 +166,6 @@ async function addToCart(productId, productName, productPrice, button)  {
             button.style.cursor = "default";
 
         }
-
-
-        console.log("Cart:", cart);
-
         return true;
 
 
@@ -1078,12 +1074,6 @@ async function sendVerificationEmail(email) {
 
         return false;
     }
-
-    console.log(
-        "Verification email sent:",
-        email
-    );
-
     return true;
 }
 
@@ -1274,14 +1264,6 @@ async function signupCustomer() {
 
         return;
     }
-
-
-    console.log(
-        "Auth signup successful:",
-        data
-    );
-
-
     // ================================================
     // SAVE CUSTOMER TO PROFILES TABLE
     // ================================================
@@ -1384,12 +1366,6 @@ async function loginCustomer() {
 
         return;
     }
-
-    console.log(
-        "Customer logged in:",
-        result.data
-    );
-
     alert(
         "✨ Login successful! ✨"
     );
@@ -1680,9 +1656,6 @@ function setupCheckoutForm() {
 
                     return;
                 }
-
-                console.log("Order placed successfully:", orderData);
-
                 const createdOrder =
                     Array.isArray(orderData)
                         ? orderData[0]
@@ -1989,13 +1962,6 @@ supabaseClient.auth.onAuthStateChange(
     profile &&
     String(profile.role).toLowerCase() === "admin"
 ) {
-
-            console.log(
-                "Admin logged in:",
-                session.user.email
-            );
-
-
             // Do NOT treat admin as customer
             if (logoutButton) {
 
@@ -2012,19 +1978,6 @@ supabaseClient.auth.onAuthStateChange(
         // =========================================
         // CUSTOMER
         // =========================================
-
-        console.log(
-            "Customer logged in:",
-            session.user.email
-        );
-
-
-        console.log(
-            "Email verified:",
-            !!session.user.email_confirmed_at
-        );
-
-
         if (logoutButton) {
 
             logoutButton.style.display =
